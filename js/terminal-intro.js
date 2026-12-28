@@ -36,13 +36,23 @@ export class TerminalIntro {
     this.#invite.classList.add(INVITE_SHOWN_CLASS);
   }
 
-  /** Resolves once the viewer has tapped anywhere and the button has had its moment. */
-  async waitForOpen() {
+  /**
+   * Resolves once the viewer has tapped anywhere and the button has had its moment.
+   * `onTap` runs inside the tap handler itself: the only moment a phone lets a page start sound.
+   */
+  async waitForOpen(onTap) {
     const page = document.documentElement;
 
     page.classList.add(AWAITING_OPEN_CLASS);
     await new Promise((resolve) => {
-      document.addEventListener('click', resolve, { once: true });
+      document.addEventListener(
+        'click',
+        () => {
+          resolve();
+          onTap();
+        },
+        { once: true },
+      );
     });
     page.classList.remove(AWAITING_OPEN_CLASS);
 

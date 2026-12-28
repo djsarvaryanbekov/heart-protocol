@@ -1,8 +1,9 @@
 import { HeartAnimation } from './heart-animation.js';
 import { HEART_PHRASES, HEART_ROWS } from './heart-layout.js';
 import { renderHeart } from './heart-view.js';
+import { Soundtrack } from './soundtrack.js';
 import { StageScaler } from './stage-scaler.js';
-import { revealInTelegram } from './telegram-shell.js';
+import { revealInTelegram, watchAppActivity } from './telegram-shell.js';
 import { TerminalIntro } from './terminal-intro.js';
 import { delay } from './timing.js';
 
@@ -37,13 +38,16 @@ async function run() {
     invite: document.getElementById('invite'),
     openButton: document.getElementById('open-button'),
   });
+  const soundtrack = new Soundtrack(document.getElementById('soundtrack'));
+
+  watchAppActivity((inFront) => soundtrack.setInFront(inFront));
 
   await terminalFontsReady();
   revealInTelegram();
 
   await delay(INTRO_DELAY_MS);
   await intro.play();
-  await intro.waitForOpen();
+  await intro.waitForOpen(() => soundtrack.start());
 
   intro.dismiss();
   await delay(HEART_DELAY_MS);

@@ -4,6 +4,7 @@ const VERSION = Object.freeze({
   colors: '6.9',
   verticalSwipes: '7.7',
   bottomBar: '7.10',
+  activity: '8.0',
 });
 
 /**
@@ -32,6 +33,31 @@ export function revealInTelegram() {
 
   webApp.expand();
   webApp.ready();
+}
+
+/**
+ * Calls `listener(inFront)` whenever the page stops or resumes being in front of the viewer:
+ * the tab gets hidden, or Telegram minimises the Mini App while its page keeps running.
+ */
+export function watchAppActivity(listener) {
+  let minimised = false;
+  const report = () => listener(!document.hidden && !minimised);
+
+  document.addEventListener('visibilitychange', report);
+
+  const webApp = window.Telegram?.WebApp;
+  if (!webApp || !supports(webApp, VERSION.activity)) {
+    return;
+  }
+
+  webApp.onEvent('activated', () => {
+    minimised = false;
+    report();
+  });
+  webApp.onEvent('deactivated', () => {
+    minimised = true;
+    report();
+  });
 }
 
 function supports(webApp, version) {
