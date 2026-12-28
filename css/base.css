@@ -1,0 +1,70 @@
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/fira-code-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/fira-code-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("../fonts/fira-code-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("../fonts/fira-code-cyrillic-700-normal.woff2") format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* iOS only dispatches click events for elements it considers clickable. */
+.is-awaiting-open {
+  cursor: pointer;
+}
+
+/*
+ * Everything is laid out on a fixed 598 x 576 stage (the frame of the reference recording)
+ * and scaled as a whole, so text keeps its proportions on every screen and never falls
+ * under the minimum font size some WebViews enforce.
+ */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 598px;
+  height: 576px;
+  margin: -288px 0 0 -299px;
+  transform: scale(var(--stage-scale, 1));
+  transform-origin: center;
+}

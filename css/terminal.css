@@ -1,0 +1,99 @@
+.terminal {
+  --terminal-pink: rgb(255, 57, 116);
+  --terminal-green: rgb(104, 255, 138);
+
+  position: absolute;
+  left: 23.3px;
+  top: 143.8px;
+  color: #fff;
+  font-family: "Fira Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 20.55px;
+  white-space: nowrap;
+  transition: opacity 0.3s ease-out;
+}
+
+.terminal--dismissed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.terminal__line {
+  height: 41.5px;
+  margin: 0;
+  line-height: 41.5px;
+}
+
+.terminal__line--system {
+  color: var(--terminal-pink);
+  text-shadow: 0 0 18px rgba(255, 57, 116, 0.7);
+}
+
+.terminal__ready {
+  color: var(--terminal-green);
+  text-shadow: 0 0 18px rgba(104, 255, 138, 0.35);
+  visibility: hidden;
+}
+
+.terminal__ready--shown {
+  visibility: visible;
+}
+
+.terminal__invite {
+  margin-top: 32.1px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease-out;
+}
+
+.terminal__invite--shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.terminal__prompt {
+  font-style: italic;
+}
+
+.terminal__hint {
+  margin: 31.5px 0 0;
+  color: rgb(184, 184, 184);
+  font-size: 15.55px;
+  line-height: 20px;
+}
+
+.secret-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 17px;
+  box-sizing: border-box;
+  height: 61.4px;
+  margin: 23.8px 0 0 -1.3px;
+  padding: 0 36.6px 0 31.2px;
+  border: 1.5px solid rgb(190, 46, 90);
+  border-radius: 0;
+  background: rgb(135, 0, 33);
+  color: #fff;
+  font: inherit;
+  font-size: 17.98px;
+  font-weight: 700;
+  letter-spacing: 1.47px;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.1s linear, box-shadow 0.1s linear;
+}
+
+.secret-button--opening {
+  background: rgb(199, 0, 45);
+  box-shadow: 0 0 30px 6px rgba(255, 0, 60, 0.13);
+}
+
+.secret-button__icon {
+  flex: none;
+  width: 23.5px;
+  height: 23.5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

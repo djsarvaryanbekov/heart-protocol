@@ -1,0 +1,86 @@
+/*
+ * All timings below were measured on the reference recording:
+ * a drawing cycle lasts 15.966 s, the heart is complete after ~12.9 s,
+ * fades out between 14.13 s and 15.13 s and stays dark until the next cycle.
+ */
+.heart {
+  --heart-red: rgb(224, 64, 79);
+  --heart-flash: #fff;
+
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart--drawing {
+  animation: heart-cycle-fade 1.836s linear 14.13s both;
+}
+
+.heart__phrase {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--heart-red);
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.heart--drawing .heart__phrase {
+  animation: phrase-appear 0.9s linear var(--delay) both;
+}
+
+/* The twinkle must not fill backwards: that would paint over the phrase's own first flash. */
+.heart--drawing .heart__phrase--twinkle {
+  animation:
+    phrase-appear 0.9s linear var(--delay) both,
+    phrase-twinkle 0.65s linear var(--twinkle-delay);
+}
+
+@keyframes phrase-appear {
+  0% {
+    opacity: 0;
+    color: var(--heart-red);
+  }
+
+  11% {
+    opacity: 0.3;
+    color: var(--heart-red);
+  }
+
+  33%,
+  58% {
+    opacity: 1;
+    color: var(--heart-flash);
+  }
+
+  98%,
+  100% {
+    opacity: 1;
+    color: var(--heart-red);
+  }
+}
+
+@keyframes phrase-twinkle {
+  0%,
+  100% {
+    color: var(--heart-red);
+  }
+
+  16%,
+  47% {
+    color: var(--heart-flash);
+  }
+}
+
+@keyframes heart-cycle-fade {
+  0% {
+    opacity: 1;
+  }
+
+  54.5%,
+  100% {
+    opacity: 0;
+  }
+}
