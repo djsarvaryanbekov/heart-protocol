@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Какая музыка лучше?</title>
+  <style>
+    body { margin: 0; background: #000; color: #eee; font: 17px/1.4 system-ui, sans-serif; }
+    main { max-width: 620px; margin: 0 auto; padding: 24px 16px; }
+    h1 { margin: 0; font-size: 24px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { padding: 16px 0; border-bottom: 1px solid #222; }
+    i { margin-left: 6px; color: #e0404f; font-style: normal; font-size: 15px; }
+    audio { display: block; width: 100%; margin-top: 10px; color-scheme: dark; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Какая музыка лучше?</h1>
+  <ul>
+    <li><b>1. Slow Pop</b> <i>Dream Pop</i>
+      <audio controls preload="none" src="https://assets.mixkit.co/music/351/351.mp3"></audio></li>
+    <li><b>2. Loving You Is Easy</b> <i>Dream Pop</i>
+      <audio controls preload="none" src="https://assets.mixkit.co/music/1006/1006.mp3"></audio></li>
+    <li><b>3. Day Dreamin&#x27; with U</b> <i>Chillout</i>
+      <audio controls preload="none" src="https://assets.mixkit.co/music/988/988.mp3"></audio></li>
+    <li><b>4. Lo-Fi 01</b> <i>Electronica</i>
+      <audio controls preload="none" src="https://assets.mixkit.co/music/763/763.mp3"></audio></li>
+    <li><b>5. True Love</b> <i>Soul</i>
+      <audio controls preload="none" src="https://assets.mixkit.co/music/43/43.mp3"></audio></li>
+    <li><b>6. We&#x27;ll Be Okay</b> <i>Film Score</i>
+      <audio controls preload="none" src="https://assets.mixkit.co/music/1081/1081.mp3"></audio></li>
+    <li><b>7. Forever Love</b> <i>Film Score</i>
+      <audio controls preload="none" src="https://assets.mixkit.co/music/38/38.mp3"></audio></li>
+    <li><b>8. Sun in Your Eyes</b> <i>Synthwave</i>
+      <audio controls preload="none" src="https://assets.mixkit.co/music/131/131.mp3"></audio></li>
+    <li><b>9. Possible Dreams</b> <i>Classical</i>
+      <audio controls preload="none" src="https://assets.mixkit.co/music/599/599.mp3"></audio></li>
+    <li><b>10. Home</b> <i>Dream Pop</i>
+      <audio controls preload="none" src="https://assets.mixkit.co/music/551/551.mp3"></audio></li>
+  </ul>
+</main>
+<script>
+  const players = [...document.querySelectorAll('audio')];
+  players.forEach((player) => player.addEventListener('play', () => {
+    players.forEach((other) => other !== player && other.pause());
+  }));
+</script>
+</body>
+</html>
